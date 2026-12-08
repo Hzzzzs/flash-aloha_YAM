@@ -4,7 +4,8 @@
 观测、录制、帧引用和回放流程。当前已完成真实双臂手动示教、双腕 RGB 数采和轨迹回放；
 训练与自主策略部署尚未验收。此处的回放执行已录制轨迹，不代表模型学会任务。
 
-- **从这里开始：[YAM 安装、录制与迁移指南](docs/yam_quickstart.md)**
+- **新主机从这里接手：[USB3 验收 → 50 条双臂交接 → ACT 训练与推理](docs/yam_host_handoff.md)**
+- [YAM 安装、录制与迁移指南](docs/yam_quickstart.md)
 - [重力补偿测试与参数诊断](docs/yam_gravity_tests.md)
 - [手动夹爪助力、松手张开与调参（可选，待实机验证）](docs/yam_gripper_friction.md)
 - **代码 review：[改动范围、数据流程与验证方式](docs/yam_review.md)**
@@ -21,7 +22,7 @@
 在已经配置好的本机环境，从本仓库根目录运行（操作员执行）：
 
 ```bash
-CAMERA_MAX_AGE_MS=150 CAMERA_MAX_SKEW_MS=100 bash scripts/collect_yam.sh --duration 60
+CAMERA_MAX_AGE_MS=80 CAMERA_MAX_SKEW_MS=50 bash scripts/collect_yam.sh --duration 60
 ```
 
 启动、夹爪标定、回放起点移动与退出说明见上面的YAM指南。
@@ -53,12 +54,12 @@ nano config/yam-local.env
 source config/yam-local.env
 
 # 确认左右D405路径，以及can_left/can_right身份、1Mbit/s链路。
-# 当前旧电脑流程测试显式使用150/100ms；不设置时入口默认80/50ms。
-CAMERA_MAX_AGE_MS=150 CAMERA_MAX_SKEW_MS=100 \
+# 新主机按默认80/50ms验收。
+CAMERA_MAX_AGE_MS=80 CAMERA_MAX_SKEW_MS=50 \
   bash scripts/collect_yam.sh --camera-only --duration 60
 
 # 相机检查通过后：完整双臂手动示教、回放、保存。
-CAMERA_MAX_AGE_MS=150 CAMERA_MAX_SKEW_MS=100 \
+CAMERA_MAX_AGE_MS=80 CAMERA_MAX_SKEW_MS=50 \
   bash scripts/collect_yam.sh --duration 60
 ```
 

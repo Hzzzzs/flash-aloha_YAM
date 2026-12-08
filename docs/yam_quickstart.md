@@ -20,7 +20,7 @@ sudo apt-get update
 sudo apt-get install -y git patch ffmpeg can-utils v4l-utils usbutils \
   python3-venv build-essential libgl1 libegl1 libglfw3 libglib2.0-0
 
-git clone --branch review/yam-collection-20261125 https://github.com/Hzzzzs/flash-aloha_YAM.git
+git clone --branch main https://github.com/Hzzzzs/flash-aloha_YAM.git
 cd flash-aloha_YAM
 
 # 已有uv 0.11.24可跳过这三行；工具环境与YAM运行环境分开。
@@ -35,7 +35,7 @@ bash scripts/check_yam.sh
 安装器只安装软件：创建 `.venv-yam/` 和 `.yam-deps/i2rt/`，不打开CAN、相机或控制器。
 已有同名环境会按锁定清单同步，请不要把其他项目环境作为 `YAM_VENV_DIR`。
 无硬件检查验证依赖、补丁、FFmpeg编码器、Ultra2+linear_4310模型加载/FK及模拟测试。
-当前预期为112项测试通过（另有4个subtests）；这不等于真实机器人验收。
+截至松手张开版本，完整无硬件测试清单为164项通过（另有4个subtests）；这不等于真实机器人验收。
 安装与检查已在不含旧环境/SDK的独立目录执行通过，见[复现记录](validation/2026-11-25-reproduction.md)。
 
 SDK固定为官方提交 `ea116fe4079e991958b22f879874402674ee6590`（包版本1.1.2），
@@ -165,8 +165,10 @@ CAMERA_MAX_AGE_MS=150 CAMERA_MAX_SKEW_MS=100 \
 
 ## 4. 完整双臂手动示教与回放（操作员执行）
 
+新主机按[交接文档](yam_host_handoff.md)使用正式阈值：
+
 ```bash
-CAMERA_MAX_AGE_MS=150 CAMERA_MAX_SKEW_MS=100 \
+CAMERA_MAX_AGE_MS=80 CAMERA_MAX_SKEW_MS=50 \
   bash scripts/collect_yam.sh --duration 60
 ```
 
